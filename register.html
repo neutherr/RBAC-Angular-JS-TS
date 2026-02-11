@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Register - RBAC</title>
+        <link rel="stylesheet" href="./style/style.css" />
+    </head>
+
+    <body>
+        <div class="page">
+            <div class="card">
+                <header>
+                    <h1>Register</h1>
+                    <p>Buat akun baru.</p>
+                </header>
+
+                <main>
+                    <form action="/register" method="post">
+                        <div class="form-group">
+                            <label for="name">Nama</label><br />
+                            <input
+                                id="name"
+                                type="text"
+                                name="name"
+                                placeholder="Masukkan Nama"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label><br />
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                placeholder="Masukkan Email"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="role">Role</label><br />
+                            <select id="role" name="role" required>
+                                <option value="">-- Pilih Role --</option>
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label><br />
+                            <input
+                                id="password"
+                                type="password"
+                                name="password"
+                                placeholder="Masukkan Password"
+                                minlength="6"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm">Ulangi Password</label><br />
+                            <input
+                                id="confirm"
+                                type="password"
+                                name="confirm"
+                                placeholder="Ulangi Password"
+                                minlength="6"
+                                required
+                            />
+                            <small id="error-confirm"></small>
+                        </div>
+
+                        <button type="submit">Register</button>
+                    </form>
+
+                    <p>Sudah punya akun? <a href="./index.html">Login</a></p>
+                </main>
+
+                <footer>
+                    <small>&copy; 2026 RBAC APP</small>
+                </footer>
+            </div>
+        </div>
+        <script src="./register.js"></script>
+    </body>
+</html>

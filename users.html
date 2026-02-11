@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>User Management - RBAC</title>
+        <link rel="stylesheet" href="./style/dashboard.css" />
+    </head>
+
+    <body>
+        <div class="layout">
+            <aside class="sidebar">
+                <p class="brand">RBAC APP</p>
+
+                <div class="userbox">
+                    <div><strong data-user-name>Nama User</strong></div>
+                    <div class="badge" data-user-role>admin</div>
+                    <p style="margin: 10px 0 0; opacity: 0.8; font-size: 12px">
+                        Akses: Manage Users
+                    </p>
+                </div>
+
+                <nav class="nav">
+                    <ul>
+                        <li><a href="./dashboard.html">Dashboard</a></li>
+                        <li><a href="./users.html">User Management</a></li>
+                        <li><a href="#" id="logout">Logout</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="main">
+                <header class="topbar">
+                    <h1>User Management</h1>
+                    <span class="badge">Admin Only</span>
+                </header>
+
+                <main class="content">
+                    <div class="card">
+                        <div class="toolbar">
+                            <h2 style="margin: 0">Daftar User</h2>
+                            <a class="btn" href="./users-create.html"
+                                >+ Tambah User</a
+                            >
+                        </div>
+
+                        <div class="filters">
+                            <input
+                                id="q"
+                                type="text"
+                                placeholder="Cari nama / email..."
+                            />
+                            <select id="filter-role">
+                                <option value="">Semua role</option>
+                                <option value="admin">admin</option>
+                                <option value="user">user</option>
+                            </select>
+                            <select id="filter-status">
+                                <option value="">Semua status</option>
+                                <option value="active">active</option>
+                                <option value="inactive">inactive</option>
+                                <option value="deleted">deleted</option>
+                            </select>
+                        </div>
+
+                        <p
+                            id="users-empty"
+                            style="display: none; margin: 0 0 12px; color: #555"
+                        >
+                            Belum ada user.
+                        </p>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="users-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </main>
+            </section>
+        </div>
+
+        <div class="modal-backdrop" id="delete-modal">
+            <div class="modal">
+                <h3>Hapus user?</h3>
+                <p id="delete-text">Yakin ingin menghapus user ini?</p>
+
+                <div class="modal-actions">
+                    <button class="btn-secondary" id="cancel-delete">
+                        Batal
+                    </button>
+                    <button class="btn-mini danger" id="confirm-delete">
+                        Ya, hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script src="./auth.js"></script>
+        <script src="./profile.js"></script>
+        <script src="./users.js"></script>
+        <script>
+            requireAdmin();
+            renderUserProfile();
+            renderUsersTable();
+            initUsersPage();
+
+            document
+                .querySelector("#users-tbody")
+                .addEventListener("click", handleUsersTableClick);
+
+            document
+                .querySelector("#logout")
+                .addEventListener("click", function (e) {
+                    e.preventDefault();
+                    logout();
+                });
+        </script>
+    </body>
+</html>

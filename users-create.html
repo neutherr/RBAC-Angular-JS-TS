@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Tambah User - RBAC</title>
+        <link rel="stylesheet" href="./style/dashboard.css" />
+    </head>
+
+    <body>
+        <div class="layout">
+            <aside class="sidebar">
+                <p class="brand">RBAC APP</p>
+
+                <nav class="nav">
+                    <ul>
+                        <li><a href="./dashboard.html">Dashboard</a></li>
+                        <li><a href="./users.html">User Management</a></li>
+                        <li><a href="#" id="logout">Logout</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="main">
+                <header class="topbar">
+                    <h1>Tambah User</h1>
+                    <a class="btn" href="./users.html">Kembali</a>
+                </header>
+
+                <main class="content">
+                    <div class="card">
+                        <form id="create-user-form">
+                            <div class="form-group">
+                                <label for="name">Nama</label><br />
+                                <input id="name" type="text" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email</label><br />
+                                <input id="email" type="email" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="role">Role</label><br />
+                                <select id="role" required>
+                                    <option value="">-- Pilih Role --</option>
+                                    <option value="admin">admin</option>
+                                    <option value="user">user</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="password">Password</label><br />
+                                <input
+                                    id="password"
+                                    type="password"
+                                    minlength="6"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm">Ulangi Password</label
+                                ><br />
+                                <input
+                                    id="confirm"
+                                    type="password"
+                                    minlength="6"
+                                    required
+                                />
+                                <small id="error-create"></small>
+                            </div>
+
+                            <button type="submit">Simpan</button>
+                        </form>
+                    </div>
+                </main>
+            </section>
+        </div>
+
+        <script src="./auth.js"></script>
+        <script>
+            requireAdmin();
+        </script>
+        <script src="./users-create.js"></script>
+        <script>
+            document
+                .querySelector("#logout")
+                .addEventListener("click", function (e) {
+                    e.preventDefault();
+                    logout();
+                });
+        </script>
+    </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Dashboard User - RBAC</title>
+        <link rel="stylesheet" href="./style/dashboard.css" />
+    </head>
+
+    <body>
+        <div class="layout">
+            <aside class="sidebar">
+                <p class="brand">RBAC APP</p>
+
+                <div class="userbox">
+                    <div><strong data-user-name>Nama User</strong></div>
+                    <div class="badge" data-user-role>role</div>
+                    <p style="margin: 10px 0 0; opacity: 0.8; font-size: 12px">
+                        Akses: Read Only
+                    </p>
+                </div>
+
+                <nav class="nav">
+                    <ul>
+                        <li><a href="./dashboard-user.html">Dashboard</a></li>
+                        <li><a href="#" id="logout">Logout</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <section class="main">
+                <header class="topbar">
+                    <h1>Dashboard</h1>
+                    <span class="badge">Status: Aktif</span>
+                </header>
+
+                <main class="content">
+                    <div class="card">
+                        <h2>Ringkasan</h2>
+                        <ul>
+                            <li>Notifikasi: 2</li>
+                            <li>Status akun: aktif</li>
+                        </ul>
+                    </div>
+                </main>
+            </section>
+        </div>
+
+        <script src="./auth.js"></script>
+        <script src="./profile.js"></script>
+        <script>
+            requireLogin();
+            renderUserProfile();
+
+            document
+                .querySelector("#logout")
+                .addEventListener("click", function (e) {
+                    e.preventDefault();
+                    logout();
+                });
+        </script>
+    </body>
+</html>
